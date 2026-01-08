@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    @apply bg-neutral-950 text-neutral-100 transition-all duration-300 ease-out;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+  
+  /* Dark theme scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-neutral-900/50;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-600/80 rounded-full;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-500/90;
+  }
+  
+  ::-webkit-scrollbar-corner {
+    @apply bg-neutral-900/50;
+  }
+}
+
+@layer components {
+  /* Dark theme button system */
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 active:bg-primary-800 text-white font-medium py-3 px-6 rounded-2xl transition-all duration-200 ease-out shadow-lg hover:shadow-xl active:scale-[0.98];
+    font-weight: 590;
+  }
+  
+  .btn-secondary {
+    @apply bg-neutral-800/90 hover:bg-neutral-700/90 active:bg-neutral-700 text-neutral-200 font-medium py-3 px-6 rounded-2xl border border-neutral-700/60 hover:border-neutral-600/80 transition-all duration-200 ease-out shadow-lg hover:shadow-xl active:scale-[0.98] backdrop-blur-xl;
+    font-weight: 590;
+  }
+  
+  /* Dark theme card system */
+  .card {
+    @apply bg-neutral-900/80 backdrop-blur-xl rounded-3xl shadow-xl border border-neutral-800/50 p-8 hover:shadow-2xl hover:bg-neutral-900/90 transition-all duration-300 ease-out;
+  }
+  
+  .card-interactive {
+    @apply card hover:scale-[1.02] active:scale-[0.98] cursor-pointer hover:border-neutral-700/60;
+  }
+  
+  /* Dark theme input fields */
+  .input-field {
+    @apply w-full px-5 py-4 border border-neutral-700/60 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500/70 bg-neutral-900/90 backdrop-blur-xl transition-all duration-200 ease-out text-neutral-100 placeholder-neutral-400;
+    font-weight: 400;
+  }
+  
+  /* Dark theme chat bubbles */
+  .chat-message {
+    @apply p-5 rounded-3xl mb-4 max-w-4xl shadow-lg backdrop-blur-xl transition-all duration-300 ease-out;
+  }
+  
+  .chat-user {
+    @apply bg-primary-600 text-white ml-auto shadow-xl;
+  }
+  
+  .chat-assistant {
+    @apply bg-neutral-900/90 text-neutral-100 border border-neutral-800/50 mr-auto shadow-lg;
+  }
+  
+  /* Dark theme navigation */
+  .nav-item {
+    @apply text-neutral-300 hover:text-primary-400 transition-all duration-200 ease-out font-medium px-3 py-2 rounded-xl hover:bg-neutral-800/60;
+    font-weight: 500;
+  }
+  
+  /* Dark theme glass morphism */
+  .sidebar {
+    @apply bg-neutral-950/80 backdrop-blur-2xl border-r border-neutral-800/40 shadow-2xl;
+  }
+  
+  .header {
+    @apply bg-neutral-950/80 backdrop-blur-2xl border-b border-neutral-800/40 shadow-lg;
+  }
+  
+  /* Dark theme glass morphism */
+  .glass-card {
+    @apply bg-neutral-900/30 backdrop-blur-2xl border border-neutral-700/40 rounded-3xl shadow-2xl;
+  }
+  
+  /* Dark theme gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 via-primary-300 to-medical-400 bg-clip-text text-transparent;
+  }
+  
+  /* Smooth theme transitions */
+  .theme-transition {
+    @apply transition-all duration-500 ease-out;
+  }
+  
+  /* Dark theme focus rings */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:ring-offset-2 focus:ring-offset-neutral-950;
+  }
+}
+
+/* Apple-style loading animation */
+.loading-dots {
+  display: inline-block;
+}
+
+.loading-dots::after {
+  content: '';
+  animation: dots 1.8s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0%, 25% { content: ''; }
+  50% { content: '.'; }
+  75% { content: '..'; }
+  100% { content: '...'; }
+}
+
+/* Dark theme glass morphism */
+.glass-effect {
+  background: rgba(10, 10, 10, 0.20);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Dark theme text shadows */
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Subtle hover effects */
+.hover-lift {
+  transition: all 0.2s ease-out;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Interactive elements */
+.interactive {
+  transition: all 0.2s ease-out;
+}
+
+.interactive:hover {
+  transform: scale(1.01);
+}
+
+.interactive:active {
+  transform: scale(0.99);
+}
+
+/* Smooth page transitions */
+.page-transition {
+  animation: pageEnter 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dark theme selection */
+::selection {
+  background: rgba(14, 165, 233, 0.4);
+  color: inherit;
+}
+
+/* Smooth scrolling for better UX */
+html {
+  scroll-padding-top: 2rem;
+}
+
+/* Premium loading spinner */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
